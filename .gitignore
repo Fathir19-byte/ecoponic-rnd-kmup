@@ -1,0 +1,11 @@
+_archive/
+.vercel/
+.DS_Store
+Thumbs.db
+assets/about-aeration.jpg
+assets/doc-3d-printer.jpg
+assets/stage-cutaway.jpg
+assets/step-1-pond.jpg
+assets/step-2-biofilter.jpg
+assets/step-4-esp32.jpg
+assets/videotron-expo.jpg

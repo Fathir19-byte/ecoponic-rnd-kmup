@@ -1,0 +1,76 @@
+/* ==========================================================================
+   ECOPONIC R&D KMUP - MODERN R&D TECH DESIGN TOKENS
+   Clean White (#FFFFFF) + Deep Charcoal-Slate (#11191E) + R&D Crimson (#C81E1E)
+   Typography aligned 1:1 with EcoVera reference (Inter + Manrope + IBM Plex Mono)
+   ========================================================================== */
+
+:root {
+  /* Core Palette (3 cores + 1 deliberate accent, zero warm cream/brown) */
+  --bg-page: #ffffff;
+  --bg-soft: #f4f6f8;            /* Crisp cool-light card surface (replaces EcoVera #F1F8F2) */
+  --bg-soft-hover: #eaeff3;
+  --bg-dark: #11191e;            /* Sleek Charcoal-Slate from Logo R&D (replaces #0F352D) */
+  --bg-dark-elevated: #182329;   /* Elevated dark card surface (replaces #114036) */
+  --bg-dark-subtle: #1f2d35;
+  --accent: #c81e1e;             /* Sharp Modern R&D Crimson (replaces EcoVera #549F57) */
+  --accent-dark: #a21616;
+  --accent-soft: #fdf0f0;
+  --accent-on-dark: #ff6b6b;     /* High-contrast warm crimson highlight on dark surfaces */
+
+  /* Typography Ink Colors (WCAG AA verified 5.44:1 to 17.77:1) */
+  --ink-heading: #11191e;        /* 17.77:1 on #FFFFFF, 16.40:1 on #F4F6F8 */
+  --ink-body: #4b5962;           /* 7.23:1 on #FFFFFF, 6.67:1 on #F4F6F8 */
+  --ink-muted: #5a6872;          /* 5.64:1 on #FFFFFF */
+  --ink-on-dark: #ffffff;        /* 17.77:1 on #11191E */
+  --ink-on-dark-muted: #b7c4cc;  /* 9.97:1 on #11191E, 8.98:1 on #182329 */
+
+  /* Borders & Hairlines */
+  --border-light: #e5eaee;
+  --border-medium: #d4dce2;
+  --border-dark: rgba(255, 255, 255, 0.1);
+  --border-dark-strong: rgba(255, 255, 255, 0.24);
+
+  /* Semantic Status (paired with text labels) */
+  --status-ok-bg: #eaf6ee;
+  --status-ok-ink: #165b33;
+  --status-warn-bg: #fdecec;
+  --status-warn-ink: #a21616;
+  --status-err-bg: #fdecec;
+  --status-err-ink: #a21616;
+
+  /* Typography Stacks (EcoVera Exact: Inter Headings + Manrope Body) */
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Type Scale matching EcoVera proportions */
+  --text-h1: clamp(2.35rem, 4.9vw, 4.55rem);
+  --text-h2: clamp(1.85rem, 3.4vw, 3.15rem);
+  --text-h3: clamp(1.22rem, 1.65vw, 1.55rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+
+  /* Container & Rhythm */
+  --container-max: 1350px;
+  --gutter: clamp(16px, 2.8vw, 40px);
+  --section-py: clamp(68px, 7vw, 112px);
+
+  /* Deliberate Radius Scale (EcoVera Signature 30px major containers, 10-14px controls) */
+  --r-banner: 28px;
+  --r-card-lg: 30px;
+  --r-card: 20px;
+  --r-btn: 10px;
+  --r-input: 10px;
+  --r-pill: 999px;
+
+  /* Selective Elevation */
+  --shadow-soft: 0 22px 54px -22px rgba(17, 25, 30, 0.14);
+  --shadow-float: 0 12px 28px -10px rgba(17, 25, 30, 0.16);
+
+  /* Unified Motion Curves (EcoVera signature curtain cubic-bezier) */
+  --ease-curtain: cubic-bezier(0.86, 0, 0.07, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms;
+  --t-med: 320ms;
+  --t-curtain: 500ms;
+}

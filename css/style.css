@@ -1,0 +1,3287 @@
+/* ==========================================================================
+   ECOPONIC R&D KMUP - MAIN STYLESHEET (ECOVERA-FAITHFUL MODERN R&D TECH)
+   Crisp Inter + Manrope typography, neutral slate-charcoal darks, sharp crimson accent
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--ink-body);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.8;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure, blockquote {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+/* Base-Layer Interaction Affordances (R-32 & R-39) */
+a[href],
+button:not(:disabled),
+summary,
+select,
+label[for],
+input[type='checkbox']:not(:disabled),
+input[type='radio']:not(:disabled),
+[role='button']:not([aria-disabled='true']),
+[role='tab']:not([aria-disabled='true']) {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible,
+.tech-dark-section :focus-visible,
+.site-footer :focus-visible,
+.gateway-card--dark :focus-visible,
+.page-hero :focus-visible {
+  outline-color: #ffffff;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  padding: 12px 18px;
+  border-radius: var(--r-btn);
+  background: var(--bg-dark);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  transition: top var(--t-fast) ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* EcoVera Signature Clean Outlined Section Tag (used on interior sections, NEVER above Hero H1) */
+.sec-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-light);
+  background: var(--bg-page);
+  color: var(--ink-body);
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.sec-tag__mark {
+  display: inline-flex;
+  color: var(--accent);
+}
+
+.on-dark .sec-tag {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-dark-strong);
+  color: #e6edf1;
+}
+
+.on-dark .sec-tag__mark {
+  color: var(--accent-on-dark);
+}
+
+.section-heading {
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  color: var(--ink-heading);
+}
+
+.on-dark .section-heading,
+.on-dark .split-word-inner,
+.tiers-band .section-heading {
+  color: #ffffff;
+}
+
+section[id],
+.tech-header,
+[id='tentang'],
+[id='teknologi'],
+[id='siklus'],
+[id='dokumentasi'],
+[id='videotron'],
+[id='paket'],
+[id='formulir-sponsor'],
+[id='sensor'],
+[id='aktuator'] {
+  scroll-margin-top: 108px;
+}
+
+.mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.split-word-clip {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+
+.split-word-inner {
+  display: inline-block;
+}
+
+/* ==========================================================================
+   ECO VERA CURTAIN-WIPE BUTTONS
+   ========================================================================== */
+.btn-curtain {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 13px 28px;
+  border-radius: var(--r-btn);
+  border: 1.5px solid transparent;
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  overflow: hidden;
+  z-index: 1;
+  transition: color var(--t-med) ease, border-color var(--t-med) ease, transform var(--t-fast) ease;
+}
+
+.btn-curtain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scale(0, 1);
+  transform-origin: top right;
+  transition: transform var(--t-curtain) var(--ease-curtain);
+}
+
+.btn-curtain:hover::before,
+.btn-curtain:focus-visible::before {
+  transform: scale(1, 1);
+  transform-origin: bottom left;
+}
+
+.btn-curtain:active {
+  transform: scale(0.985);
+}
+
+.btn-curtain--primary {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-curtain--primary::before {
+  background-color: var(--bg-dark);
+}
+
+.btn-curtain--dark {
+  background-color: var(--bg-dark);
+  color: #ffffff;
+}
+
+.btn-curtain--dark::before {
+  background-color: var(--accent);
+}
+
+.btn-curtain--light {
+  background-color: #ffffff;
+  color: var(--bg-dark);
+}
+
+.btn-curtain--light::before {
+  background-color: var(--accent);
+}
+
+.btn-curtain--light:hover,
+.btn-curtain--light:focus-visible {
+  color: #ffffff;
+}
+
+.btn-curtain--ghost-dark {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.36);
+  color: #ffffff;
+}
+
+.btn-curtain--ghost-dark::before {
+  background-color: #ffffff;
+}
+
+.btn-curtain--ghost-dark:hover,
+.btn-curtain--ghost-dark:focus-visible {
+  color: var(--bg-dark);
+  border-color: #ffffff;
+}
+
+.btn-curtain--outline {
+  background-color: #ffffff;
+  border-color: var(--border-medium);
+  color: var(--ink-heading);
+}
+
+.btn-curtain--outline::before {
+  background-color: var(--bg-dark);
+}
+
+.btn-curtain--outline:hover,
+.btn-curtain--outline:focus-visible {
+  color: #ffffff;
+  border-color: var(--bg-dark);
+}
+
+/* Circular CTA Button (EcoVera Projects Header) */
+.btn-circle-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 122px;
+  height: 122px;
+  padding: 16px;
+  border-radius: 50%;
+  border: 0;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  z-index: 1;
+  transition: color var(--t-med) ease, transform var(--t-fast) ease;
+}
+
+.btn-circle-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--bg-dark);
+  z-index: -1;
+  transform: scale(0);
+  transition: transform var(--t-curtain) var(--ease-curtain);
+}
+
+.btn-circle-cta:hover::before,
+.btn-circle-cta:focus-visible::before {
+  transform: scale(1);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color var(--t-fast) ease;
+}
+
+.text-link:hover {
+  color: var(--ink-heading);
+}
+
+.on-dark .text-link,
+.gateway-card--dark .text-link {
+  color: #ffffff;
+}
+
+.on-dark .text-link:hover,
+.gateway-card--dark .text-link:hover {
+  color: var(--accent-on-dark);
+}
+
+/* ==========================================================================
+   00. SINGLE CLEAN HEADER + SLIDE-DOWN STICKY HEADER
+   (Revisi #3: No top utility bar | Revisi #4: No "Jadi Sponsor" button)
+   ========================================================================== */
+.site-header {
+  position: relative;
+  z-index: 60;
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 86px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.brand__logo-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  padding: 3px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.brand__text {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.brand__name {
+  font-family: var(--font-heading);
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink-heading);
+}
+
+.brand__sub {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.primary-nav {
+  display: none;
+}
+
+.primary-nav ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 34px);
+}
+
+.primary-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink-heading);
+  text-decoration: none;
+  transition: color var(--t-fast) ease;
+}
+
+.primary-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms var(--ease-out);
+}
+
+.primary-nav a:hover,
+.primary-nav a[aria-current='page'] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.primary-nav a:hover::after,
+.primary-nav a[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+.mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+  border-radius: var(--r-btn);
+  border: 1.5px solid var(--border-medium);
+  background: var(--bg-soft);
+  color: var(--ink-heading);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Sticky Slide-Down Header */
+.sticky-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-light);
+  box-shadow: 0 10px 30px -16px rgba(17, 25, 30, 0.16);
+  transform: translate3d(0, -110%, 0);
+  visibility: hidden;
+  transition: transform 340ms var(--ease-out), visibility 340ms ease;
+}
+
+.sticky-header.is-visible {
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+}
+
+.sticky-header .header-row {
+  min-height: 70px;
+}
+
+@media (min-width: 960px) {
+  .primary-nav {
+    display: block;
+  }
+  .mobile-menu-btn {
+    display: none;
+  }
+}
+
+/* Mobile Slide Drawer */
+.mobile-drawer[hidden] {
+  display: none;
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mobile-drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 25, 30, 0.54);
+}
+
+.mobile-drawer__panel {
+  position: relative;
+  z-index: 1;
+  width: min(340px, 88vw);
+  height: 100%;
+  background: var(--bg-page);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto;
+  box-shadow: -12px 0 36px rgba(17, 25, 30, 0.24);
+}
+
+.mobile-drawer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.mobile-drawer__close {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--r-btn);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-soft);
+  color: var(--ink-heading);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.mobile-drawer__nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--border-light);
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-heading);
+  text-decoration: none;
+}
+
+.mobile-drawer__nav a[aria-current='page'] {
+  color: var(--accent);
+}
+
+.mobile-drawer__meta {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+  font-size: var(--text-sm);
+  color: var(--ink-body);
+}
+
+/* ==========================================================================
+   01. HERO BANNER (Exact EcoVera Rounded Inset Card + 5 Custom Icon Strip)
+   ========================================================================== */
+.hero-section {
+  padding-top: 16px;
+}
+
+.hero-card {
+  position: relative;
+  max-width: calc(var(--container-max) + var(--gutter));
+  margin-inline: auto;
+  border-radius: var(--r-banner);
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  color: #ffffff;
+}
+
+.hero-card__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Clean neutral charcoal scrim so green foliage & water stay vibrant */
+.hero-card__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    96deg,
+    rgba(12, 19, 24, 0.88) 0%,
+    rgba(15, 24, 29, 0.72) 48%,
+    rgba(17, 25, 30, 0.24) 80%,
+    rgba(17, 25, 30, 0.14) 100%
+  );
+}
+
+.hero-card__content {
+  position: relative;
+  z-index: 2;
+  padding: clamp(56px, 7.2vw, 108px) clamp(24px, 5vw, 68px) 34px;
+}
+
+.hero-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-h1);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  max-width: 17ch;
+  margin-bottom: 22px;
+}
+
+.hero-card__subtitle {
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.65;
+  color: #e2eaee;
+  max-width: 56ch;
+  margin-bottom: 34px;
+}
+
+.hero-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: clamp(48px, 6vw, 84px);
+}
+
+.hero-strip {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.hero-strip__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.hero-strip__icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  opacity: 0.92;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   02. TENTANG ECOPONIC (Exact EcoVera 3-Column Asymmetric + Notched KPI Badge)
+   ========================================================================== */
+.about-section {
+  padding-block: var(--section-py);
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 0.96fr);
+  grid-template-rows: auto auto;
+  gap: 32px 36px;
+  align-items: start;
+}
+
+.about-top-span {
+  grid-column: 1 / 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.about-heading-wrap {
+  max-width: 520px;
+}
+
+/* EcoVera Signature Top-Left Notched Crimson KPI Badge */
+.kpi-notch {
+  position: relative;
+  width: 196px;
+  flex-shrink: 0;
+  padding: 22px 24px 24px;
+  border-radius: 16px;
+  background-color: var(--accent);
+  color: #ffffff;
+  clip-path: polygon(34px 0, 100% 0, 100% 100%, 0 100%, 0 34px);
+}
+
+.kpi-notch__plus {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.kpi-notch__value {
+  font-family: var(--font-heading);
+  font-size: 4.4rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.kpi-notch__label {
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.about-small-media {
+  grid-column: 1 / 2;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.about-small-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  object-fit: cover;
+}
+
+.about-copy-block {
+  grid-column: 2 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.about-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-light);
+}
+
+.about-highlight-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-highlight-item:first-child {
+  padding-right: 16px;
+  border-right: 1px solid var(--border-light);
+}
+
+.about-highlight-item__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.about-highlight-item__title {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-heading);
+  line-height: 1.38;
+}
+
+.about-tall-media {
+  grid-column: 3 / 4;
+  grid-row: 1 / 3;
+  border-radius: 24px;
+  overflow: hidden;
+  height: 100%;
+  min-height: 520px;
+  background: var(--bg-soft);
+}
+
+.about-tall-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   03. ECO VERA CLIPPED-IMAGE MARQUEE BAND + 3D BIOSPHERE ILLUSTRATION
+   ========================================================================== */
+.photo-marquee-band {
+  position: relative;
+  padding-block: clamp(56px, 7vw, 100px);
+  overflow: hidden;
+  background: var(--bg-page);
+}
+
+.photo-marquee-band__biosphere {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(220px, 26vw, 350px);
+  opacity: 0.44;
+  mix-blend-mode: multiply;
+  filter: contrast(1.08) brightness(1.04);
+  -webkit-mask-image: radial-gradient(circle, #000 50%, transparent 72%);
+  mask-image: radial-gradient(circle, #000 50%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.photo-marquee-band__rail {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  padding-block: clamp(18px, 2.6vw, 32px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.photo-marquee-band__text {
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 8.6vw, 8.2rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.06;
+  white-space: nowrap;
+  background-image: linear-gradient(rgba(17, 25, 30, 0.16), rgba(17, 25, 30, 0.24)), url('../assets/solutions-hydro.jpg');
+  background-size: cover;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.1px rgba(17, 25, 30, 0.78);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   04. SOLUSI SIRKULAR (Overlapping Editorial Photo into Dark Slate Band)
+   ========================================================================== */
+.solutions-section {
+  padding-top: clamp(28px, 4vw, 52px);
+  padding-bottom: 0;
+  position: relative;
+  z-index: 3;
+}
+
+.solutions-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.solutions-copy {
+  position: relative;
+  padding-top: 12px;
+  padding-bottom: clamp(44px, 6vw, 90px);
+}
+
+.solutions-lead {
+  margin-top: 20px;
+  font-size: 1.02rem;
+  color: var(--ink-body);
+}
+
+.compare-list {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.compare-row {
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+
+.compare-row__label {
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.compare-row p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--ink-heading);
+}
+
+.solutions-actions {
+  margin-top: 28px;
+}
+
+.solutions-leaf-watermark {
+  position: absolute;
+  right: 0;
+  bottom: 24px;
+  opacity: 0.12;
+  color: var(--ink-heading);
+  pointer-events: none;
+}
+
+.solutions-media {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: -108px;
+  background: var(--bg-dark);
+}
+
+.solutions-media img {
+  width: 100%;
+  aspect-ratio: 1 / 0.96;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   05. DARK CHARCOAL-SLATE HARDWARE SHOWCASE + CONCAVE NOTCHED CARDS
+   ========================================================================== */
+.tech-dark-section {
+  background-color: var(--bg-dark);
+  color: #ffffff;
+  padding-top: clamp(140px, 15vw, 188px);
+  padding-bottom: clamp(64px, 6vw, 96px);
+  position: relative;
+  overflow-x: clip;
+}
+
+.ghost-marquee-wrap {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-dark);
+  padding-bottom: 22px;
+  margin-bottom: clamp(40px, 5vw, 62px);
+}
+
+.ghost-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 56px;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.ghost-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+.ghost-marquee-item {
+  font-family: var(--font-heading);
+  font-size: clamp(3.2rem, 8vw, 7.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.motion-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-dark-strong);
+  background: var(--bg-dark-elevated);
+  color: #e6edf1;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.motion-toggle-btn--light {
+  background: var(--bg-soft);
+  border-color: var(--border-medium);
+  color: var(--ink-heading);
+}
+
+.tech-header {
+  text-align: center;
+  max-width: 720px;
+  margin-inline: auto;
+  margin-bottom: 56px;
+}
+
+.tech-header__lead {
+  margin-top: 14px;
+  color: var(--ink-on-dark-muted);
+  font-size: 0.98rem;
+}
+
+.tech-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(32px, 4.5vw, 56px);
+  align-items: start;
+}
+
+.tech-sticky-col {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tech-stage-frame {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-dark-elevated);
+}
+
+.tech-stage-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.tech-readout-strip {
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--bg-dark-elevated);
+  border: 1px solid var(--border-dark);
+}
+
+.tech-readout-strip__cap {
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-on-dark);
+  margin-bottom: 12px;
+}
+
+.tech-readout-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tech-readout-cell span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ink-on-dark-muted);
+}
+
+.tech-readout-cell strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.tech-globe-decor {
+  width: 210px;
+  margin-inline: auto;
+  opacity: 0.14;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.tech-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* EcoVera Signature Concave Top-Right Notched Card */
+.tech-card {
+  position: relative;
+  border-radius: 32px;
+  background-color: var(--bg-dark-elevated);
+  border: 1px solid var(--border-dark);
+  padding: 38px 98px 38px 36px;
+  transition: background-color 320ms ease, border-color 320ms ease;
+}
+
+.tech-card__cutout {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 84px;
+  height: 84px;
+  background-color: var(--bg-dark);
+  border-bottom-left-radius: 36px;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.tech-card__cutout::before,
+.tech-card__cutout::after {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+}
+
+.tech-card__cutout::before {
+  top: 0;
+  left: -28px;
+  background: radial-gradient(circle at 0 100%, transparent 28px, var(--bg-dark) 28.5px);
+}
+
+.tech-card__cutout::after {
+  bottom: -28px;
+  right: 0;
+  background: radial-gradient(circle at 0 100%, transparent 28px, var(--bg-dark) 28.5px);
+}
+
+.tech-card__icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  transition: background-color 320ms ease, border-color 320ms ease;
+}
+
+.tech-card__icon svg {
+  transition: transform 360ms ease;
+}
+
+.tech-card__inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 26px;
+}
+
+.tech-card__num {
+  font-family: var(--font-heading);
+  font-size: 3.3rem;
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.22);
+  transition: color 320ms ease, -webkit-text-stroke 320ms ease;
+  flex-shrink: 0;
+}
+
+.tech-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.tech-card__desc {
+  font-size: 0.94rem;
+  color: var(--ink-on-dark-muted);
+  margin-bottom: 16px;
+}
+
+.tech-card__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tech-card:hover {
+  background-color: var(--accent);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.tech-card:hover .tech-card__icon {
+  background-color: var(--bg-dark-elevated);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.tech-card:hover .tech-card__icon svg {
+  transform: scaleX(-1);
+}
+
+.tech-card:hover .tech-card__num {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.78);
+}
+
+.tech-card:hover .tech-card__desc {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* ==========================================================================
+   06. STRADDLING DEMO & WALKTHROUGH SPLIT (Exact EcoVera Video Split Card)
+   ========================================================================== */
+.straddle-demo {
+  background: linear-gradient(
+    to bottom,
+    var(--bg-dark) 0%,
+    var(--bg-dark) 48%,
+    var(--bg-page) 48%,
+    var(--bg-page) 100%
+  );
+  padding-block: 16px clamp(44px, 5vw, 76px);
+}
+
+.straddle-card {
+  border-radius: var(--r-card-lg);
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-soft);
+  padding: clamp(26px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(26px, 4vw, 52px);
+  align-items: center;
+}
+
+.straddle-demo__heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.55rem, 2.4vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--ink-heading);
+  margin-bottom: 18px;
+}
+
+.demo-progress-wrap {
+  margin-bottom: 22px;
+}
+
+.demo-progress-bar {
+  position: relative;
+  width: 100%;
+  height: 9px;
+  border-radius: var(--r-pill);
+  background: #dce3e8;
+  margin-bottom: 10px;
+}
+
+.demo-progress-fill {
+  position: relative;
+  height: 100%;
+  width: 84%;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  transition: width 550ms var(--ease-out), background-color 300ms ease;
+}
+
+/* EcoVera signature progress thumb dot */
+.demo-progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -7px;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(17, 25, 30, 0.22);
+}
+
+.demo-progress-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-heading);
+}
+
+.demo-scenario-label {
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-heading);
+  margin-bottom: 10px;
+}
+
+.demo-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.demo-chip {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--r-btn);
+  border: 1px solid var(--border-medium);
+  background: #ffffff;
+  color: var(--ink-heading);
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease, border-color var(--t-fast) ease;
+}
+
+.demo-chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.demo-metrics-mini {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.demo-metric-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+}
+
+.demo-metric-box span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ink-body);
+}
+
+.demo-metric-box strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink-heading);
+}
+
+.straddle-media {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--bg-dark);
+}
+
+.straddle-media img {
+  width: 100%;
+  aspect-ratio: 16 / 10.5;
+  object-fit: cover;
+}
+
+.straddle-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 25, 30, 0.2);
+  pointer-events: none;
+}
+
+/* Signature Play Button with Concentric Ripple */
+.play-ripple-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 30px rgba(17, 25, 30, 0.3);
+  transition: transform 240ms ease, background-color 240ms ease;
+}
+
+.play-ripple-btn::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  animation: gentleRipple 2.4s ease-out infinite;
+}
+
+@keyframes gentleRipple {
+  0% { transform: scale(0.92); opacity: 0.85; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+.play-ripple-btn:hover {
+  background: var(--bg-dark);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.straddle-media__tag {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 3;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  background: rgba(17, 25, 30, 0.86);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   07. CONNECTED 4-STEP PIPELINE (Revisi #2 + Full-HD Photo Assets)
+   ========================================================================== */
+.pipeline-section {
+  padding-block: clamp(52px, 5vw, 76px);
+  background: var(--bg-page);
+}
+
+.pipeline-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 28px;
+}
+
+.pipeline-top__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.pipeline-top__lead {
+  max-width: 44ch;
+  font-size: 0.96rem;
+  color: var(--ink-body);
+}
+
+.pipeline-stage {
+  position: relative;
+}
+
+.pipeline-conduit-svg {
+  position: absolute;
+  top: 190px;
+  left: 6%;
+  width: 88%;
+  height: 24px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pipeline-conduit-line {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 10 7;
+  fill: none;
+  animation: flowDash 18s linear infinite;
+}
+
+.pipeline-conduit-line.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes flowDash {
+  to { stroke-dashoffset: -340; }
+}
+
+.pipeline-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.step-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  padding: 14px;
+  background: var(--bg-soft);
+  border: 1.5px solid var(--border-light);
+  transition: transform 280ms var(--ease-out), border-color 280ms ease, box-shadow 280ms ease;
+}
+
+.step-card.is-selected {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-4px);
+}
+
+.step-card--dark {
+  background: var(--bg-dark);
+  border-color: var(--bg-dark);
+  color: #ffffff;
+}
+
+.step-card__media {
+  border-radius: 13px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  background: #dde4e9;
+}
+
+.step-card__media img {
+  width: 100%;
+  aspect-ratio: 16 / 9.2;
+  object-fit: cover;
+  transition: transform 450ms var(--ease-out);
+}
+
+.step-card:hover .step-card__media img {
+  transform: scale(1.05);
+}
+
+.step-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.step-card__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.step-card--dark .step-card__pill {
+  background: #ffffff;
+  color: var(--bg-dark);
+}
+
+.step-card__flow-tag {
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.step-card--dark .step-card__flow-tag {
+  color: var(--accent-on-dark);
+}
+
+.step-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.22rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-heading);
+  margin-bottom: 8px;
+}
+
+.step-card--dark .step-card__title {
+  color: #ffffff;
+}
+
+.step-card__desc {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-body);
+  margin-bottom: 16px;
+}
+
+.step-card--dark .step-card__desc {
+  color: var(--ink-on-dark-muted);
+}
+
+.step-card__footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.step-card--dark .step-card__footer {
+  border-top-color: var(--border-dark);
+}
+
+.step-card__out {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.step-card--dark .step-card__out {
+  color: #e6edf1;
+}
+
+.step-card__select-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-medium);
+  background: #ffffff;
+  color: var(--ink-heading);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease, border-color var(--t-fast) ease;
+}
+
+.step-card__select-btn:hover,
+.step-card.is-selected .step-card__select-btn {
+  background: var(--bg-dark);
+  border-color: var(--bg-dark);
+  color: #ffffff;
+}
+
+.step-card--dark .step-card__select-btn {
+  background: var(--bg-dark-elevated);
+  border-color: var(--border-dark-strong);
+  color: #ffffff;
+}
+
+.step-card--dark .step-card__select-btn:hover,
+.step-card--dark.is-selected .step-card__select-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.step-card__bridge {
+  position: absolute;
+  top: 180px;
+  right: -24px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-dark);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  display: grid;
+  place-items: center;
+  z-index: 4;
+}
+
+.pipeline-return-loop {
+  margin-top: 24px;
+  padding: 16px 24px;
+  border-radius: var(--r-card);
+  border: 1.5px dashed var(--accent);
+  background: var(--accent-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.pipeline-return-loop__title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent);
+}
+
+.pipeline-detail-panel {
+  margin-top: 16px;
+  padding: 22px 26px;
+  border-radius: 18px;
+  background: var(--bg-dark);
+  color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.pipeline-detail-panel__text {
+  max-width: 780px;
+}
+
+.pipeline-detail-panel__text strong {
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  color: #ffffff;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.pipeline-detail-panel__text p {
+  font-size: 0.92rem;
+  color: var(--ink-on-dark-muted);
+}
+
+/* ==========================================================================
+   08. FAQ & ENGINEERING METHODOLOGY SPLIT (Exact EcoVera FAQ Card)
+   ========================================================================== */
+.faq-section {
+  padding-block: clamp(24px, 4vw, 56px) var(--section-py);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 60px);
+  align-items: center;
+}
+
+.faq-photo-card {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  min-height: 540px;
+  background: var(--bg-dark);
+  display: flex;
+  align-items: flex-end;
+}
+
+.faq-photo-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.faq-photo-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 25, 30, 0.04) 15%,
+    rgba(17, 25, 30, 0.72) 58%,
+    rgba(17, 25, 30, 0.95) 100%
+  );
+  z-index: 1;
+}
+
+.faq-photo-card__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(26px, 3.5vw, 42px);
+  color: #ffffff;
+}
+
+.faq-photo-card__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+
+.faq-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+  font-size: 0.9rem;
+  color: #e6edf1;
+}
+
+.faq-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.faq-checklist__mark {
+  color: var(--accent-on-dark);
+  flex-shrink: 0;
+}
+
+.faq-lead {
+  margin-top: 16px;
+  margin-bottom: 28px;
+  color: var(--ink-body);
+}
+
+.accordion-list {
+  border-top: 1px solid var(--border-light);
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.accordion-trigger {
+  width: 100%;
+  min-height: 64px;
+  padding: 18px 4px;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--ink-heading);
+  transition: color var(--t-fast) ease;
+}
+
+.accordion-trigger:hover {
+  color: var(--accent);
+}
+
+.accordion-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--ink-heading);
+  transition: transform 460ms var(--ease-out), background-color 280ms ease, color 280ms ease;
+}
+
+.accordion-trigger[aria-expanded='true'] .accordion-arrow {
+  transform: rotateY(180deg);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.accordion-panel {
+  padding: 0 4px 20px;
+  font-size: 0.95rem;
+  color: var(--ink-body);
+}
+
+.accordion-panel[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   09. DOKUMENTASI R&D KMUP (EcoVera Dual-Image Blur-Wipe + Floating Meta Bar)
+   ========================================================================== */
+.docs-section {
+  padding-block: var(--section-py);
+  border-top: 1px solid var(--border-light);
+}
+
+.docs-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 44px;
+}
+
+.docs-header__mid {
+  max-width: 34ch;
+  font-size: 0.95rem;
+  color: var(--ink-body);
+}
+
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.doc-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-page);
+  overflow: hidden;
+  transition: background-color 300ms ease, border-color 300ms ease, transform 300ms var(--ease-out);
+}
+
+.doc-card:hover {
+  background: var(--bg-soft);
+  border-color: var(--border-medium);
+  transform: translateY(-4px);
+}
+
+.doc-card__media-wrap {
+  position: relative;
+}
+
+/* EcoVera Signature Dual-Image Horizontal Blur-Wipe Hover */
+.doc-card__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--bg-soft);
+}
+
+.doc-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms ease, opacity 500ms ease, filter 500ms ease;
+}
+
+.doc-card__media img:first-child {
+  transform: translateX(50%) scaleX(1.6);
+  opacity: 0;
+  filter: blur(8px);
+}
+
+.doc-card:hover .doc-card__media img:first-child {
+  transform: translateX(0) scaleX(1);
+  opacity: 1;
+  filter: blur(0);
+}
+
+.doc-card:hover .doc-card__media img:nth-child(2) {
+  transform: translateX(-50%) scaleX(1.6);
+  opacity: 0;
+  filter: blur(8px);
+}
+
+/* EcoVera Floating White Meta Bar bridging image & card body */
+.doc-card__meta-pill {
+  position: relative;
+  z-index: 3;
+  margin: -24px 20px 0;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 10px 24px -10px rgba(17, 25, 30, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+}
+
+.doc-card__divisi {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.doc-card__line {
+  flex: 1;
+  height: 1px;
+  background: var(--border-light);
+}
+
+.doc-card__date {
+  color: var(--ink-body);
+}
+
+.doc-card__body {
+  padding: 22px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.doc-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--ink-heading);
+  margin-bottom: 10px;
+}
+
+.doc-card__excerpt {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--ink-body);
+  margin-bottom: 20px;
+}
+
+.doc-card__action {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* ==========================================================================
+   10. GATEWAY SECTION "Pilih jalur eksplorasimu" (Revisi #5)
+   ========================================================================== */
+.gateway-section {
+  padding-block: clamp(52px, 6vw, 88px) var(--section-py);
+  border-top: 1px solid var(--border-light);
+}
+
+.gateway-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink-heading);
+  margin-bottom: 32px;
+}
+
+.gateway-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.gateway-card {
+  border-radius: 22px;
+  padding: clamp(30px, 4.4vw, 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 336px;
+}
+
+.gateway-card--light {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-medium);
+  box-shadow: inset 0 4px 0 0 var(--accent);
+}
+
+.gateway-card--dark {
+  background: var(--bg-dark);
+  border: 1px solid var(--border-dark);
+  color: #ffffff;
+}
+
+.gateway-card__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 2.8vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.gateway-card--light .gateway-card__title {
+  color: var(--ink-heading);
+}
+
+.gateway-card--dark .gateway-card__title {
+  color: #ffffff;
+}
+
+.gateway-card__desc {
+  font-size: 1.03rem;
+  line-height: 1.65;
+  max-width: 44ch;
+  margin-bottom: 30px;
+}
+
+.gateway-card--light .gateway-card__desc {
+  color: var(--ink-body);
+}
+
+.gateway-card--dark .gateway-card__desc {
+  color: var(--ink-on-dark-muted);
+}
+
+.gateway-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ==========================================================================
+   11. DEDICATED SUBPAGE HERO (.page-hero, EcoVera page-causes.html Style)
+   ========================================================================== */
+.page-hero {
+  position: relative;
+  background-color: var(--bg-dark);
+  color: #ffffff;
+  min-height: 370px;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(56px, 7vw, 96px);
+  overflow: hidden;
+}
+
+.page-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+}
+
+.page-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(17, 25, 30, 0.72) 0%, rgba(17, 25, 30, 0.9) 100%);
+  z-index: 1;
+}
+
+.page-hero__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.breadcrumb a {
+  color: var(--accent-on-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page-hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.page-hero__desc {
+  font-size: 1.02rem;
+  color: var(--ink-on-dark-muted);
+  max-width: 56ch;
+}
+
+.page-hero__box {
+  padding: 28px;
+  border-radius: 22px;
+  background: rgba(24, 35, 41, 0.92);
+  border: 1px solid var(--border-dark-strong);
+}
+
+.page-hero__box h2 {
+  font-family: var(--font-heading);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.page-hero__list li {
+  padding-block: 8px;
+  border-bottom: 1px solid var(--border-dark);
+  font-size: 0.92rem;
+  color: #e6edf1;
+}
+
+.page-hero__list li:last-child {
+  border-bottom: 0;
+}
+
+/* ==========================================================================
+   SPONSORSHIP PAGE SECTIONS
+   ========================================================================== */
+.videotron-split {
+  padding-block: var(--section-py);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 4.5vw, 56px);
+  align-items: center;
+}
+
+.videotron-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.videotron-photo {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.videotron-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.videotron-sim {
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--bg-dark);
+  color: #ffffff;
+  border: 1.5px solid var(--border-dark-strong);
+}
+
+.videotron-sim__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  color: var(--accent-on-dark);
+  margin-bottom: 14px;
+}
+
+.videotron-sim__screen {
+  padding: 24px 20px;
+  border-radius: 12px;
+  background: #0a0f12;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: center;
+}
+
+.videotron-sim__brand {
+  font-family: var(--font-heading);
+  font-size: clamp(1.28rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  word-break: break-word;
+}
+
+.videotron-sim__tier {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: #d5e0e6;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.field-label {
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-heading);
+}
+
+.field-input,
+.field-select,
+.field-textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border-radius: var(--r-input);
+  border: 1.5px solid var(--border-medium);
+  background: #ffffff;
+  color: var(--ink-heading);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+}
+
+.field-textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.field-error {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--status-err-ink);
+}
+
+.tiers-band {
+  background: var(--bg-dark);
+  color: #ffffff;
+  padding-block: clamp(50px, 5vw, 72px);
+}
+
+.tiers-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.tier-card {
+  border-radius: 22px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tier-card--gold {
+  background: var(--bg-dark-elevated);
+  border: 2px solid var(--accent);
+  color: #ffffff;
+}
+
+.tier-card--silver {
+  background: var(--bg-soft);
+  color: var(--ink-heading);
+}
+
+.tier-card--bronze {
+  background: #ffffff;
+  color: var(--ink-heading);
+}
+
+.tier-tag {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.tier-card--gold .tier-tag {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.tier-card--silver .tier-tag {
+  background: #dde4e9;
+  color: var(--ink-heading);
+}
+
+.tier-card--bronze .tier-tag {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-medium);
+  color: var(--ink-heading);
+}
+
+.tier-title {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+}
+
+.tier-price {
+  font-family: var(--font-heading);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.tier-card--gold .tier-price {
+  color: #ffffff;
+}
+
+.tier-mode {
+  font-size: 0.84rem;
+  margin-bottom: 20px;
+}
+
+.tier-card--gold .tier-mode {
+  color: var(--ink-on-dark-muted);
+}
+
+.tier-features {
+  padding-top: 18px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+  font-size: 0.93rem;
+}
+
+.tier-card--gold .tier-features {
+  border-top-color: var(--border-dark);
+}
+
+.tier-card .btn-curtain {
+  margin-top: auto;
+  width: 100%;
+}
+
+.onboarding-split {
+  padding-block: var(--section-py);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 56px);
+  align-items: start;
+}
+
+.flow-timeline {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.flow-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.flow-item__badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.flow-item h3 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink-heading);
+  margin-bottom: 4px;
+}
+
+.sponsor-form-card {
+  padding: clamp(26px, 3.8vw, 40px);
+  border-radius: 24px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.status-banner {
+  padding: 16px 18px;
+  border-radius: 12px;
+  margin-top: 16px;
+  font-size: 0.92rem;
+}
+
+.status-banner--ok {
+  background: var(--status-ok-bg);
+  color: var(--status-ok-ink);
+  border: 1px solid rgba(22, 91, 51, 0.24);
+}
+
+.status-banner--err {
+  background: var(--status-err-bg);
+  color: var(--status-err-ink);
+  border: 1px solid rgba(162, 22, 22, 0.28);
+}
+
+/* ==========================================================================
+   MONITORING PAGE SECTIONS (R-27 UI States + Canvas Chart + 7 Sensors)
+   ========================================================================== */
+.monitoring-section {
+  padding-block: clamp(44px, 5vw, 76px);
+}
+
+.state-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  margin-bottom: 28px;
+}
+
+.state-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.state-tab {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-medium);
+  background: #ffffff;
+  color: var(--ink-heading);
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.state-tab[aria-pressed='true'] {
+  background: var(--bg-dark);
+  border-color: var(--bg-dark);
+  color: #ffffff;
+}
+
+.telemetry-panel {
+  border-radius: 24px;
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 36px;
+}
+
+.telemetry-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.chart-canvas-wrap {
+  width: 100%;
+  height: 310px;
+  border-radius: 16px;
+  background: var(--bg-dark);
+  padding: 14px;
+}
+
+.chart-canvas-wrap canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.sensor-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.sensor-card {
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sensor-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.sensor-card__prio {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.sensor-card__status {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--status-ok-bg);
+  color: var(--status-ok-ink);
+}
+
+.sensor-card__status--warn {
+  background: var(--status-warn-bg);
+  color: var(--status-warn-ink);
+}
+
+.sensor-card__val {
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--ink-heading);
+}
+
+.sensor-card__name {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-heading);
+}
+
+.sensor-card__note {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ink-body);
+}
+
+.sensor-card--summary {
+  background: var(--bg-dark);
+  border-color: var(--bg-dark);
+  color: #ffffff;
+}
+
+.sensor-card--summary .sensor-card__prio {
+  color: var(--accent-on-dark);
+}
+
+.sensor-card--summary .sensor-card__status {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.sensor-card--summary .sensor-card__val,
+.sensor-card--summary .sensor-card__name {
+  color: #ffffff;
+}
+
+.sensor-card--summary .sensor-card__note {
+  color: var(--ink-on-dark-muted);
+}
+
+.sensor-card__mini-btn {
+  margin-top: auto;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-dark-strong);
+  background: var(--bg-dark-elevated);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease;
+}
+
+.sensor-card__mini-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.actuator-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.actuator-card {
+  padding: 26px;
+  border-radius: 20px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+}
+
+.actuator-log {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg-dark);
+  color: #e6edf1;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  min-height: 76px;
+}
+
+/* ==========================================================================
+   12. SLEEK DARK FOOTER + FLOATING SCROLL-TO-TOP (Exact EcoVera Structure)
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-dark);
+  color: #ffffff;
+  padding-top: clamp(52px, 6vw, 76px);
+  padding-bottom: 32px;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 34px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.footer-top__contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.footer-contact-item span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-on-dark-muted);
+}
+
+.footer-contact-item strong,
+.footer-contact-item a {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.footer-contact-item a:hover {
+  color: var(--accent-on-dark);
+  text-decoration: underline;
+}
+
+.footer-main {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
+  gap: clamp(28px, 4vw, 56px);
+  padding-block: 44px;
+}
+
+.footer-main h3 {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.footer-about-copy {
+  font-size: 0.94rem;
+  color: var(--ink-on-dark-muted);
+  max-width: 44ch;
+  margin-bottom: 24px;
+}
+
+.footer-subscribe-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 440px;
+}
+
+.footer-subscribe-form input {
+  flex: 1 1 220px;
+  min-height: 50px;
+  padding: 10px 16px;
+  border-radius: var(--r-btn);
+  border: 1px solid var(--border-dark-strong);
+  background: var(--bg-dark-elevated);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+}
+
+.footer-subscribe-form input::placeholder {
+  color: var(--ink-on-dark-muted);
+}
+
+.footer-form-feedback {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #e6edf1;
+}
+
+.footer-links li + li {
+  margin-top: 10px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 0.93rem;
+  color: var(--ink-on-dark-muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.footer-wordmark-band {
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  padding-block: clamp(18px, 3vw, 32px);
+  text-align: center;
+}
+
+.footer-wordmark-band--sub {
+  border-top: 0;
+  padding-top: 22px;
+}
+
+.footer-wordmark-band span {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 7.2vw, 6.4rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  color: #ffffff;
+}
+
+.footer-bottom {
+  padding-top: 24px;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--ink-on-dark-muted);
+}
+
+.footer-bottom strong {
+  color: var(--accent-on-dark);
+  font-weight: 600;
+}
+
+.scroll-top-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 85;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-float);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 240ms ease, transform 240ms ease, background-color 200ms ease;
+}
+
+.scroll-top-fab.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.scroll-top-fab:hover {
+  background: var(--bg-dark);
+}
+
+/* ==========================================================================
+   ACCESSIBLE DIALOG / MODAL
+   ========================================================================== */
+.eco-dialog {
+  width: min(680px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 1px solid var(--border-medium);
+  border-radius: 22px;
+  background: #ffffff;
+  color: var(--ink-body);
+  box-shadow: 0 24px 64px rgba(17, 25, 30, 0.32);
+}
+
+.eco-dialog::backdrop {
+  background: rgba(17, 25, 30, 0.62);
+  backdrop-filter: blur(4px);
+}
+
+.eco-dialog__head {
+  padding: 20px 24px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.eco-dialog__title {
+  font-family: var(--font-heading);
+  font-size: 1.38rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-heading);
+}
+
+.eco-dialog__close {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-medium);
+  background: #ffffff;
+  color: var(--ink-heading);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.eco-dialog__body {
+  padding: 24px;
+  overflow-y: auto;
+  max-height: 70vh;
+}
+
+.eco-dialog__body p + p {
+  margin-top: 12px;
+}
+
+.eco-dialog__specs {
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.eco-dialog__spec-item {
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  font-size: 0.92rem;
+  color: var(--ink-heading);
+}
+
+/* ==========================================================================
+   THREE-STATE RESPONSIVE REFLOW (Phone <640px | Tablet 640-1079px | Desktop)
+   ========================================================================== */
+@media (max-width: 1079px) {
+  .hero-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-top-span {
+    grid-column: 1 / 3;
+  }
+
+  .about-tall-media {
+    grid-column: 1 / 3;
+    grid-row: auto;
+    min-height: 340px;
+    max-height: 440px;
+  }
+
+  .solutions-grid,
+  .tech-split,
+  .straddle-card,
+  .faq-grid,
+  .page-hero__inner,
+  .videotron-split,
+  .onboarding-split,
+  .actuator-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .solutions-media {
+    margin-bottom: 0;
+  }
+
+  .tech-dark-section {
+    padding-top: var(--section-py);
+  }
+
+  .tech-sticky-col {
+    position: static;
+  }
+
+  .pipeline-conduit-svg,
+  .step-card__bridge {
+    display: none;
+  }
+
+  .pipeline-grid,
+  .docs-grid,
+  .tiers-grid,
+  .sensor-matrix,
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .brand__sub {
+    display: none;
+  }
+
+  .hero-section {
+    padding-top: 8px;
+  }
+
+  .hero-card {
+    margin-inline: 0;
+    border-radius: 20px;
+  }
+
+  .hero-card__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(12, 19, 24, 0.86) 0%,
+      rgba(12, 19, 24, 0.78) 65%,
+      rgba(12, 19, 24, 0.9) 100%
+    );
+  }
+
+  .hero-card__content {
+    padding: 40px 22px 28px;
+  }
+
+  .hero-card__actions .btn-curtain {
+    width: 100%;
+  }
+
+  .hero-strip,
+  .about-layout,
+  .about-highlights,
+  .pipeline-grid,
+  .faq-checklist,
+  .docs-grid,
+  .gateway-grid,
+  .tiers-grid,
+  .form-grid-2,
+  .sensor-matrix,
+  .footer-main,
+  .tech-readout-grid,
+  .demo-metrics-mini {
+    grid-template-columns: 1fr;
+  }
+
+  .about-top-span {
+    grid-column: auto;
+    flex-direction: column;
+  }
+
+  .about-small-media,
+  .about-copy-block,
+  .about-tall-media {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .about-highlight-item:first-child {
+    padding-right: 0;
+    border-right: 0;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .tech-card {
+    padding: 26px 22px;
+  }
+
+  .tech-card__cutout {
+    display: none;
+  }
+
+  .tech-card__inner {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pipeline-top__right {
+    align-items: flex-start;
+  }
+
+  .step-card::after {
+    content: 'Aliran Lanjut ke Tahap Berikutnya';
+    display: block;
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border-medium);
+    font-family: var(--font-heading);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-align: center;
+  }
+
+  .step-card--dark::after {
+    content: 'Kembali ke Kolam Akuakultur (Siklus Tertutup)';
+    border-top-color: var(--border-dark);
+    color: #ffffff;
+  }
+
+  .play-ripple-btn {
+    width: 72px;
+    height: 72px;
+  }
+
+  .demo-progress-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .demo-chip-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .demo-chip {
+    padding: 8px 6px;
+    font-size: 0.78rem;
+    text-align: center;
+  }
+
+  .scroll-top-fab {
+    width: 44px;
+    height: 44px;
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .site-footer {
+    padding-bottom: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .ghost-marquee-track,
+  .pipeline-conduit-line,
+  .play-ripple-btn::before {
+    animation: none !important;
+  }
+}
