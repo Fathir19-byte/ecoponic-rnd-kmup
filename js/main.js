@@ -305,17 +305,29 @@
     };
 
     const docsContent = {
-      printer: {
-        title: 'Catatan Lab: Fabrikasi 3D Dispenser Pakan',
-        html: '<p>Divisi IoT &amp; Mekatronika merancang hopper dan mekanisme ulir pakan menggunakan CAD sebelum dicetak pada printer 3D di sekretariat Annex FT.</p><p>Penambahan Load Cell HX711 di dasar penampang memungkinkan penghitungan pengurangan gram pelet setiap kali motor stepper berputar.</p>',
+      electronics: {
+        title: 'Catatan Lab: Perakitan Mikrokontroler, Servo & Load Cell HX711 (29 Nov 2026)',
+        html: '<p>Tim divisi IoT &amp; Elektronika merakit modul mikrokontroler utama bersama dua motor servo aktuator dan batang sensor Load Cell HX711 di atas dudukan uji kayu.</p><p>Pengujian ini memastikan pembacaan berat pakan per gram dan pergerakan servo berjalan sinkron sebelum dipasang permanen ke bodi Auto-Feeder.</p>',
       },
-      pipes: {
-        title: 'Catatan Lab: Perakitan Talang NFT & Sirkulasi Toren',
-        html: '<p>Saluran hidroponik disusun dengan kemiringan terukur agar lapisan nutrisi mengalir tipis (Nutrient Film Technique) dan membasahi akar tanpa memutus suplai oksigen.</p><p>Pipa pembuangan dilengkapi katup kontrol agar pengurasan lumpur dasar bio-filter tidak mengganggu pasokan air di toren atas.</p>',
+      fabrication: {
+        title: 'Catatan Lab: Fabrikasi Sambungan Pipa Sirkulasi PVC (14 Nov 2026)',
+        html: '<p>Anggota tim R&amp;D KMUP melakukan pemotongan dan penghalusan sambungan pipa PVC menggunakan gerinda dan perkakas tangan di area kerja kampus.</p><p>Presisi sambungan menjaga aliran air dari kolam ikan ke ruang bio-filter dan talang hidroponik tetap rapat tanpa kebocoran.</p>',
       },
-      calibration: {
-        title: 'Catatan Lab: Kalibrasi pH Dual-ESP32 & Model AI',
-        html: '<p>Pengujian memakai cairan penyangga standar (buffer 4.01 dan 6.86) menunjukkan pembacaan ESP32 terisolasi tetap tenang meski pompa sirkulasi dinyalakan bersamaan.</p><p>Dataset hasil pencatatan berkala dipakai untuk menetapkan koridor batas aman netral pada grafik dashboard.</p>',
+      nft_install: {
+        title: 'Catatan Lab: Instalasi Talang NFT RnD KMUP di Atas Kolam (01 Des 2026)',
+        html: '<p>Tiga lajur talang hidroponik NFT putih dipasang melintang di atas kolam ikan menggunakan klem penyangga dan pipa distribusi abu-abu.</p><p>Kemiringan saluran diatur agar lapisan tipis air nutrisi membasahi akar tanaman lalu mengalir kembali ke kolam secara gravitasi.</p>',
+      },
+      planting: {
+        title: 'Catatan Lab: Penanaman Bibit & Uji Sampel Air Kolam (01 Des 2026)',
+        html: '<p>Bibit sayuran dipindahkan ke tiap lubang pipa NFT menggunakan wadah tanam daur ulang sembari tim mengambil sampel air kolam untuk pengecekan kejernihan awal.</p><p>Tahap ini menandai berjalannya siklus uji hayati antara kolam ikan dan tanaman pada unit fisik Ecoponic.</p>',
+      },
+      survey: {
+        title: 'Catatan Lab: Observasi Rak Hidroponik Pakcoy di Lapangan (10 Okt 2026)',
+        html: '<p>Sebelum perakitan unit fisik, tim R&amp;D KMUP meninjau langsung instalasi rak hidroponik pakcoy di lapangan untuk mempelajari jarak lubang tanam, sirkulasi pipa bertingkat, dan naungan atap transparan.</p><p>Hasil observasi menjadi acuan dimensi rangka serta penempatan sensor pada prototipe Ecoponic.</p>',
+      },
+      lab_ftup: {
+        title: 'Catatan Lab: Riset Sistem & Dashboard di Lab Komputer FT UP (23 Okt 2026)',
+        html: '<p>Sesi pemaparan dan diskusi arsitektur perangkat lunak dilakukan di Laboratorium Komputer Fakultas Teknik Universitas Pancasila.</p><p>Pembahasan mencakup struktur data telemetri sensor, pemodelan prediksi kekeruhan air, dan penyelarasan antarmuka dashboard monitoring yang dikerjakan tim dashboard.</p>',
       },
     };
 
